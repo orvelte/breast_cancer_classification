@@ -1,126 +1,91 @@
 # Breast Cancer Classification: Comparative ML Analysis
 
-A comprehensive machine learning analysis comparing the performance of Decision Trees, Random Forest, and k-Nearest Neighbors (k-NN) classifiers on the Wisconsin Breast Cancer dataset.
+A systematic comparison of Decision Trees, Random Forest, and k-Nearest Neighbors classifiers on the Wisconsin Breast Cancer dataset.
 
-## 🎯 Project Overview
+## Project Overview
 
-This project provides a systematic comparison of three popular machine learning algorithms for binary classification of breast cancer tumors (malignant vs. benign). The analysis includes:
+This project provides a comprehensive analysis of three machine learning algorithms for binary classification of breast cancer tumors (malignant vs. benign). The analysis includes hyperparameter tuning, performance evaluation using accuracy and Matthews Correlation Coefficient (MCC), and automated reporting.
 
-- **Hyperparameter tuning** for optimal model performance
-- **Comprehensive evaluation** using accuracy and Matthews Correlation Coefficient (MCC)
-- **Visual analysis** of model performance and decision boundaries
-- **Automated reporting** with detailed results and insights
-
-## 📊 Dataset
+## Dataset
 
 The project uses the [Wisconsin Breast Cancer Dataset](https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_breast_cancer.html) from scikit-learn:
 
-- **569 samples** with 30 features each
-- **Binary classification**: Malignant (0) vs. Benign (1)
-- **Features**: Real-valued measurements of cell nuclei characteristics
-- **No missing values** - ready for immediate analysis
+- 569 samples with 30 features each
+- Binary classification: Malignant (0) vs. Benign (1)
+- Features: Real-valued measurements of cell nuclei characteristics
+- No missing values
 
-## 🏗️ Project Structure
+## Project Structure
 
 ```
 breast-cancer-classification/
 ├── main.py                 # Main execution script
 ├── requirements.txt        # Python dependencies
-├── README.md              # This file
 ├── config/
 │   └── config.yaml        # Configuration parameters
 ├── utils/
-│   ├── __init__.py
 │   ├── model_trainer.py   # Model training and evaluation
 │   ├── visualization.py   # Plotting and visualization
 │   └── config_loader.py   # Configuration management
 └── results/
     ├── plots/             # Generated visualizations
     ├── models/            # Saved model objects
-    └── analysis_report.md # Comprehensive analysis report
+    └── analysis_report.md # Analysis report
 ```
 
-## 🚀 Quick Start
+## Installation
 
-### Prerequisites
-
-- Python 3.7 or higher
-- pip package manager
-
-### Installation
-
-1. **Clone or download this repository**
+1. Clone the repository:
    ```bash
+   git clone https://github.com/orvelte/breast_cancer_classification.git
    cd breast-cancer-classification
    ```
 
-2. **Install dependencies**
+2. Install dependencies:
    ```bash
    pip install -r requirements.txt
    ```
 
-3. **Run the analysis**
+3. Run the analysis:
    ```bash
    python main.py
    ```
 
-### Expected Output
+## Analysis Components
 
-The script will:
-1. Load and prepare the breast cancer dataset
-2. Train and evaluate multiple models
-3. Generate performance visualizations
-4. Create a comprehensive analysis report
+### Decision Tree Analysis
+- Default configuration baseline performance
+- Max depth tuning (depth=15) to control overfitting
+- Min samples split optimization for better generalization
+- Criterion comparison: Gini impurity, entropy, and log loss
+- Hyperparameter sweep for min_samples_split (2-10)
 
-Results are saved in the `results/` directory.
+### Random Forest Analysis
+- Ensemble approach with multiple decision trees
+- Default configuration vs. tuned parameters
+- Min samples leaf optimization for leaf node control
+- Individual tree visualization from the forest
 
-## 🧪 Analysis Components
+### k-Nearest Neighbors (k-NN)
+- Distance metric comparison: Euclidean vs. Manhattan
+- Neighborhood size optimization (k=1 to k=30)
+- Performance analysis across different k values
 
-### 1. Decision Tree Analysis
-- **Default configuration** baseline performance
-- **Max depth tuning** (depth=15) to control overfitting
-- **Min samples split** optimization for better generalization
-- **Criterion comparison**: Gini impurity, entropy, and log loss
-- **Hyperparameter sweep** for min_samples_split (2-10)
+## Key Features
 
-### 2. Random Forest Analysis
-- **Ensemble approach** with multiple decision trees
-- **Default configuration** vs. **tuned parameters**
-- **Min samples leaf** optimization for leaf node control
-- **Individual tree visualization** from the forest
+- **Performance Metrics**: Accuracy and Matthews Correlation Coefficient (MCC)
+- **Visualizations**: Hyperparameter performance curves, model comparison charts, decision tree structure plots
+- **Automated Reporting**: Executive summary with best performing models and detailed results
+- **Configuration Management**: YAML-based configuration for easy parameter tuning
 
-### 3. k-Nearest Neighbors (k-NN)
-- **Distance metric comparison**: Euclidean vs. Manhattan
-- **Neighborhood size optimization** (k=1 to k=30)
-- **Performance analysis** across different k values
+## Configuration
 
-## 📈 Key Features
-
-### Performance Metrics
-- **Accuracy**: Overall correctness of predictions
-- **Matthews Correlation Coefficient (MCC)**: Balanced metric for binary classification
-- **Comparative analysis** across all models
-
-### Visualizations
-- **Hyperparameter performance curves**
-- **Model comparison charts**
-- **Decision tree structure plots**
-- **Performance trend analysis**
-
-### Automated Reporting
-- **Executive summary** with best performing models
-- **Detailed results** for each experiment
-- **Key findings** and recommendations
-- **Markdown format** for easy sharing
-
-## ⚙️ Configuration
-
-Modify `config/config.yaml` to customize:
+Modify `config/config.yaml` to customize parameters:
 
 ```yaml
 data:
-  test_size: 0.3          # Train/test split ratio
-  random_state: 42        # Reproducibility seed
+  test_size: 0.3
+  random_state: 42
 
 models:
   decision_tree:
@@ -138,19 +103,33 @@ models:
     k_range: [1, 30]
 ```
 
-## 📊 Sample Results
+## Expected Results
 
-Based on typical runs, you can expect results similar to:
+Typical performance results:
 
 | Model | Accuracy | MCC |
 |-------|----------|-----|
-| **Random Forest** | 0.9649 | 0.9254 |
-| **Decision Tree (tuned)** | 0.9415 | 0.8744 |
-| **k-NN (optimized)** | 0.9357 | 0.8631 |
+| Random Forest | 0.9649 | 0.9254 |
+| Decision Tree (tuned) | 0.9415 | 0.8744 |
+| k-NN (optimized) | 0.9357 | 0.8631 |
 
-*Note: Results may vary slightly due to randomization in model training.*
+*Note: Results may vary due to randomization in model training.*
 
-## 🛠️ Customization
+## Requirements
+
+### Core Dependencies
+- numpy >= 1.21.0
+- pandas >= 1.3.0
+- scikit-learn >= 1.0.0
+- matplotlib >= 3.4.0
+- PyYAML >= 6.0
+
+### Optional Dependencies
+- seaborn >= 0.11.0
+- jupyter >= 1.0.0
+- pytest >= 6.0.0
+
+## Customization
 
 ### Adding New Models
 1. Extend `ModelTrainer` class in `utils/model_trainer.py`
@@ -166,21 +145,7 @@ Based on typical runs, you can expect results similar to:
 2. Ensure feature names and target names are properly set
 3. Adjust configuration parameters as needed
 
-## 📋 Requirements
-
-### Core Dependencies
-- **numpy**: Numerical computing
-- **pandas**: Data manipulation
-- **scikit-learn**: Machine learning algorithms
-- **matplotlib**: Plotting and visualization
-- **PyYAML**: Configuration file parsing
-
-### Optional Dependencies
-- **seaborn**: Enhanced statistical visualizations
-- **jupyter**: Interactive notebook support
-- **pytest**: Testing framework
-
-## 🤝 Contributing
+## Contributing
 
 1. Fork the repository
 2. Create a feature branch (`git checkout -b feature/new-analysis`)
@@ -190,23 +155,22 @@ Based on typical runs, you can expect results similar to:
 6. Push to the branch (`git push origin feature/new-analysis`)
 7. Create a Pull Request
 
-## 📄 License
+## License
 
-This project is open source and available under the [MIT License](LICENSE).
+This project is open source and available under the MIT License.
 
-## 📞 Support
+## Support
 
-If you encounter any issues or have questions:
-
-1. Check the [Issues](https://github.com/yourusername/breast-cancer-classification/issues) page
+For issues or questions:
+1. Check the [Issues](https://github.com/orvelte/breast_cancer_classification/issues) page
 2. Create a new issue with detailed description
 3. Include error messages and system information
 
-## 🙏 Acknowledgments
+## Acknowledgments
 
-- **Wisconsin Breast Cancer Dataset**: Dr. William H. Wolberg, University of Wisconsin
-- **scikit-learn**: For providing excellent machine learning tools
-- **Python community**: For the amazing ecosystem of scientific computing libraries
+- Wisconsin Breast Cancer Dataset: Dr. William H. Wolberg, University of Wisconsin
+- scikit-learn: Machine learning tools
+- Python community: Scientific computing libraries
 
 ---
 
